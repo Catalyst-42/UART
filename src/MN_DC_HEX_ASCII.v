@@ -1,7 +1,7 @@
-`timescale lns / lps
+`timescale 1ns / 1ps
 
 module MN_DC_HEX_ASCII (
-    input [3:0] HEX,
+    input      [3:0] HEX,
     output reg [7:0] ASCII
 )
 
@@ -17,7 +17,7 @@ always@(*) begin
         4'h7: ASCII = 8'h37;
         4'h8: ASCII = 8'h38;
         4'h9: ASCII = 8'h39;
-        4'h9: ASCII = 8'h39;
+
         4'hA: ASCII = 8'h41;
         4'hB: ASCII = 8'h42;
         4'hC: ASCII = 8'h43;
