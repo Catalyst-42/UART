@@ -3,7 +3,7 @@
 module MN_DC_HEX_ASCII (
     input      [3:0] HEX,
     output reg [7:0] ASCII
-)
+);
 
 always@(*) begin
     case (HEX)

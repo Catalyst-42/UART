@@ -1,12 +1,12 @@
 `timescale 1ns / 1ps
 
 module MN_DC_ASCII_HEX (
-    input reg [3:0] HEX,
-    output [7:0] ASCII
-)
+    input      [7:0] ASCII,
+    output reg [3:0] HEX,
+    output reg       HEX_FLG
+);
 
 always @(*) begin
-    HEX     = 4'h0;
     HEX_FLG = 1'b1;
 
     case (ASCII)
@@ -28,6 +28,7 @@ always @(*) begin
         8'h45, 8'h65: HEX = 4'hE;
         8'h46, 8'h66: HEX = 4'hF;
 
+        // Mismatch
         default: begin
             HEX     = 4'h0;
             HEX_FLG = 1'b0;
