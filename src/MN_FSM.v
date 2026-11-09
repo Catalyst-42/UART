@@ -29,14 +29,8 @@ module MN_FSM (
 );
 
 // Settings
-localparam [7:0] CR = 8'h0D,
-                 LF = 8'h0A;
-
 localparam IN_WIDTH  = 116;  // @Variant: 116
 localparam RES_WIDTH = 124;  // @Variant: 124
-localparam HEX_NUM   = IN_WIDTH  / 4;
-localparam K         = RES_WIDTH / 4;
-
 
 // @Variant: Message addresses in ROM
 localparam [6:0] RES_A0     = 7'h00, RES_A1     = 7'h07,  // "RESULt- "
@@ -46,7 +40,47 @@ localparam [6:0] RES_A0     = 7'h00, RES_A1     = 7'h07,  // "RESULt- "
                  ERR_BTH_A0 = 7'h40, ERR_BTH_A1 = 7'h48;  // "eRr: uart"
 
 
-// States
+// Other components
+reg [4:0]            RES_CT;
+reg [RES_WIDTH-1:0]  RES_REG;
+reg [6:0]            ERR_A0_MX;
+reg [6:0]            ERR_A1_MX;
+
+wire [RES_WIDTH-1:0] RES_SH = RES_REG << {RES_CT, 2'b00};
+
+assign ASCII_DATA = RX_DATA_R[7:0];
+assign HEX_DATA = RES_SH[RES_WIDTH-1 -: 4];
+
+
+always @(*) begin
+    case (RX_DATA_R[9:8])
+        // Operand format error
+        2'b00: begin
+            ERR_A0_MX = ERR_FMT_A0;
+            ERR_A1_MX = ERR_FMT_A1;
+        end
+
+        // Parity error
+        2'b01: begin
+            ERR_A0_MX = ERR_PAR_A0;
+            ERR_A1_MX = ERR_PAR_A1;
+        end
+
+        // Frame format error
+        2'b10: begin
+            ERR_A0_MX = ERR_FRT_A0;
+            ERR_A1_MX = ERR_FRT_A1;
+        end
+
+        // Frame and parity error
+        2'b11: begin
+            ERR_A0_MX = ERR_BTH_A0;
+            ERR_A1_MX = ERR_BTH_A1;
+        end
+    endcase
+end
+
+// FSM
 localparam [3:0] S_IDLE = 4'd0,
                  S_RDT  = 4'd1,
                  S_RCR  = 4'd2,
@@ -57,41 +91,20 @@ localparam [3:0] S_IDLE = 4'd0,
                  S_TCR  = 4'd7,
                  S_TLF  = 4'd8;
 
-reg [3:0]            ST;
+localparam HEX_NUM   = IN_WIDTH  / 4;
+localparam K         = RES_WIDTH / 4;
+
+localparam [7:0] CR  = 8'h0D,
+                 LF  = 8'h0A;
+reg [3:0]            STATE;
 reg [4:0]            DATA_CT;
-reg [4:0]            RES_CT;
-reg [RES_WIDTH-1:0]  RES_REG;
 reg [IN_WIDTH-1:0]   DATA_REG;
 reg [6:0]            END_ADDR;
 reg                  RES_FLG;
 
-// Base logic
-wire [RES_WIDTH-1:0] RES_SH = RES_REG << {RES_CT, 2'b00};
-
-assign ASCII_DATA = RX_DATA_R[7:0];
-assign HEX_DATA = RES_SH[RES_WIDTH-1 -: 4];
-
-// Error message
-reg [6:0] ERR_A0_MX, ERR_A1_MX;
-always @(*) begin
-    case (RX_DATA_R[9:8])
-        2'b00:   begin ERR_A0_MX = ERR_FMT_A0; ERR_A1_MX = ERR_FMT_A1; end
-        2'b01:   begin ERR_A0_MX = ERR_PAR_A0; ERR_A1_MX = ERR_PAR_A1; end
-        2'b10:   begin ERR_A0_MX = ERR_FRT_A0; ERR_A1_MX = ERR_FRT_A1; end
-        default: begin ERR_A0_MX = ERR_BTH_A0; ERR_A1_MX = ERR_BTH_A1; end
-    endcase
-end
-
-wire ERR_ANY   = RX_DATA_R[9] | RX_DATA_R[8];
-wire HEX_OK    = HEX_FLG & ~ERR_ANY;
-wire CR_OK     = ~ERR_ANY & (RX_DATA_R[7:0] == CR);
-wire LF_OK     = ~ERR_ANY & (RX_DATA_R[7:0] == LF);
-
-// States
-// @Variant: one stop bit
 always @(posedge CLK) begin
     if (RST) begin
-        ST        <= S_IDLE;
+        STATE     <= S_IDLE;
         TX_DATA_T <= 8'h00;
         TX_RDY_T  <= 1'b0;
         DATA_CT   <= 5'd0;
@@ -103,31 +116,31 @@ always @(posedge CLK) begin
         RES_FLG   <= 1'b0;
 
     end else begin
-        case (ST)
+        case (STATE)
             S_IDLE: begin
                 if (RX_DATA_EN) begin
-                    if (HEX_OK) begin
+                    if (HEX_FLG) begin
                         ADDR     <= RES_A0;
                         END_ADDR <= RES_A1;
                         DATA_REG <= {DATA_REG[IN_WIDTH-5:0], DC_HEX_DATA};
                         DATA_CT  <= 5'd1;
-                        ST       <= S_RDT;
+                        STATE    <= S_RDT;
                     end else begin
                         ADDR     <= ERR_A0_MX;
                         END_ADDR <= ERR_A1_MX;
                         DATA_CT  <= 5'd0;
-                        ST       <= S_TRES;
+                        STATE    <= S_TRES;
                     end
                 end
             end
 
             S_RDT: begin
                 if (RX_DATA_EN) begin
-                    if (HEX_OK) begin
+                    if (HEX_FLG) begin
                         DATA_REG <= {DATA_REG[IN_WIDTH-5:0], DC_HEX_DATA};
                         if (DATA_CT == HEX_NUM - 1) begin
                             DATA_CT <= 5'd0;
-                            ST      <= S_RCR;
+                            STATE   <= S_RCR;
                         end else begin
                             DATA_CT <= DATA_CT + 1'b1;
                         end
@@ -135,33 +148,33 @@ always @(posedge CLK) begin
                         ADDR     <= ERR_A0_MX;
                         END_ADDR <= ERR_A1_MX;
                         DATA_CT  <= 5'd0;
-                        ST       <= S_TRES;
+                        STATE    <= S_TRES;
                     end
                 end
             end
 
             S_RCR: begin
                 if (RX_DATA_EN) begin
-                    if (CR_OK) begin
-                        ST <= S_RLF;
+                    if (RX_DATA_R[7:0] == CR) begin
+                        STATE <= S_RLF;
                     end else begin
                         ADDR     <= ERR_A0_MX;
                         END_ADDR <= ERR_A1_MX;
-                        ST       <= S_TRES;
+                        STATE    <= S_TRES;
                     end
                 end
             end
 
             S_RLF: begin
                 if (RX_DATA_EN) begin
-                    if (LF_OK) begin
-                        RES_REG <= RES_REG - DATA_REG;
+                    if (RX_DATA_R[7:0] == LF) begin
+                        RES_REG <= RES_REG - DATA_REG;  // @Variant: substraction
                         RES_FLG <= 1'b1;
-                        ST      <= S_TRES;
+                        STATE   <= S_TRES;
                     end else begin
                         ADDR     <= ERR_A0_MX;
                         END_ADDR <= ERR_A1_MX;
-                        ST       <= S_TRES;
+                        STATE    <= S_TRES;
                     end
                 end
             end
@@ -170,7 +183,7 @@ always @(posedge CLK) begin
                 TX_DATA_T <= DATA;
                 TX_RDY_T  <= 1'b1;
                 ADDR      <= ADDR + 1'b1;
-                ST        <= S_TMEM;
+                STATE     <= S_TMEM;
             end
 
             S_TMEM: begin
@@ -180,10 +193,10 @@ always @(posedge CLK) begin
                             RES_FLG   <= 1'b0;
                             TX_DATA_T <= DC_ASCII_DATA;
                             RES_CT    <= RES_CT + 1'b1;
-                            ST        <= S_TDT;
+                            STATE     <= S_TDT;
                         end else begin
                             TX_DATA_T <= CR;
-                            ST        <= S_TCR;
+                            STATE     <= S_TCR;
                         end
                     end else begin
                         TX_DATA_T <= DATA;
@@ -197,7 +210,7 @@ always @(posedge CLK) begin
                     if (RES_CT == K) begin
                         TX_DATA_T <= CR;
                         RES_CT    <= 5'd0;
-                        ST        <= S_TCR;
+                        STATE     <= S_TCR;
                     end else begin
                         TX_DATA_T <= DC_ASCII_DATA;
                         RES_CT    <= RES_CT + 1'b1;
@@ -208,18 +221,18 @@ always @(posedge CLK) begin
             S_TCR: begin
                 if (TX_RDY_R) begin
                     TX_DATA_T <= LF;
-                    ST        <= S_TLF;
+                    STATE     <= S_TLF;
                 end
             end
 
             S_TLF: begin
                 if (TX_RDY_R) begin
                     TX_RDY_T <= 1'b0;
-                    ST       <= S_IDLE;
+                    STATE    <= S_IDLE;
                 end
             end
 
-            default: ST <= S_IDLE;
+            default: STATE <= S_IDLE;
         endcase
     end
 end

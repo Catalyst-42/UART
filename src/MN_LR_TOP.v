@@ -2,12 +2,17 @@
 
 module MN_LR_TOP #(
     parameter FREQ     = 100_000_000,
-    parameter BAUDRATE = 28800
+    parameter BAUDRATE = 28800         // @Variant: Data transfer rate
 )(
+    // System
     input  CLK,
-    input  SYS_NRST,        // System reset, active "0"
-    input  BTN_0,           // Generate frame format error
-    input  BTN_1,           // Generate parity error
+    input  SYS_NRST,
+
+    // Buttons
+    input  BTN_0,
+    input  BTN_1,
+
+    // UART
     input  UART_RXD,
     output UART_TXD
 );
@@ -22,7 +27,7 @@ end
 
 wire RST = RST_SYNC[1];
 
-// Frequencies
+// Divider
 wire CE_1KHz;
 
 MN_DIVIDER #(.DIV_VALUE(FREQ / 1000)) DIVIDER_1KHZ (
@@ -31,6 +36,7 @@ MN_DIVIDER #(.DIV_VALUE(FREQ / 1000)) DIVIDER_1KHZ (
     .CE  (CE_1KHz)
 );
 
+// Buttons
 wire GEN_FRT_ERR, GEN_PAR_ERR;
 
 MN_BTN_FLTR BTN_FLTR_0 (
@@ -58,7 +64,7 @@ wire [7:0] TX_DATA_T;
 MN_UART #(
     .FREQ     (FREQ),
     .BAUDRATE (BAUDRATE),
-    .RATIO    (16)
+    .RATIO    (16)                    // @Variant: RATIO
 ) UART (
     .CLK        (CLK),
     .RST        (RST),
@@ -99,6 +105,7 @@ MN_FSM FSM (
     .DATA          (ROM_DATA)
 );
 
+// Decoders
 MN_DC_ASCII_HEX DC_ASCII_HEX (
     .ASCII   (ASCII_DATA),
     .HEX     (DC_HEX_DATA),
@@ -110,6 +117,7 @@ MN_DC_HEX_ASCII DC_HEX_ASCII (
     .ASCII (DC_ASCII_DATA)
 );
 
+// ROM
 MN_ROM ROM (
     .ADDR (ADDR),
     .DATA (ROM_DATA)
