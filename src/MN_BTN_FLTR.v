@@ -18,7 +18,7 @@ module MN_BTN_FLTR(
     output     BTN_OUT                  // Filtered Output
     );
 
-parameter [3:0] cNTR_WIDTH = 4;        // Internal counter width
+parameter [3:0] CNTR_WIDTH = 4;        // Internal counter width
 
 // Internal signals declaration
 reg [CNTR_WIDTH - 1:0] FLTR_CNT;

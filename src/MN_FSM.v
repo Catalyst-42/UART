@@ -119,24 +119,27 @@ always @(posedge CLK) begin
         case (STATE)
             S_IDLE: begin
                 if (RX_DATA_EN) begin
-                    if (HEX_FLG) begin
+                    if (RX_DATA_R[9] | RX_DATA_R[8] | ~HEX_FLG) begin
+                        ADDR     <= ERR_A0_MX;
+                        END_ADDR <= ERR_A1_MX;
+                        STATE    <= S_TRES;
+                    end else if (HEX_FLG) begin
                         ADDR     <= RES_A0;
                         END_ADDR <= RES_A1;
                         DATA_REG <= {DATA_REG[IN_WIDTH-5:0], DC_HEX_DATA};
-                        DATA_CT  <= 5'd1;
+                        DATA_CT  <= DATA_CT + 1'b1;
                         STATE    <= S_RDT;
-                    end else begin
-                        ADDR     <= ERR_A0_MX;
-                        END_ADDR <= ERR_A1_MX;
-                        DATA_CT  <= 5'd0;
-                        STATE    <= S_TRES;
                     end
                 end
             end
 
             S_RDT: begin
                 if (RX_DATA_EN) begin
-                    if (HEX_FLG) begin
+                    if (RX_DATA_R[9] | RX_DATA_R[8] | ~HEX_FLG) begin
+                        ADDR     <= ERR_A0_MX;
+                        END_ADDR <= ERR_A1_MX;
+                        STATE    <= S_TRES;
+                    end else if (HEX_FLG) begin
                         DATA_REG <= {DATA_REG[IN_WIDTH-5:0], DC_HEX_DATA};
                         if (DATA_CT == HEX_NUM - 1) begin
                             DATA_CT <= 5'd0;
@@ -144,37 +147,32 @@ always @(posedge CLK) begin
                         end else begin
                             DATA_CT <= DATA_CT + 1'b1;
                         end
-                    end else begin
-                        ADDR     <= ERR_A0_MX;
-                        END_ADDR <= ERR_A1_MX;
-                        DATA_CT  <= 5'd0;
-                        STATE    <= S_TRES;
                     end
                 end
             end
 
             S_RCR: begin
                 if (RX_DATA_EN) begin
-                    if (RX_DATA_R[7:0] == CR) begin
-                        STATE <= S_RLF;
-                    end else begin
+                    if (RX_DATA_R[9] | RX_DATA_R[8] | (RX_DATA_R[7:0] != CR)) begin
                         ADDR     <= ERR_A0_MX;
                         END_ADDR <= ERR_A1_MX;
                         STATE    <= S_TRES;
+                    end else if (RX_DATA_R[7:0] == CR) begin
+                        STATE <= S_RLF;
                     end
                 end
             end
 
             S_RLF: begin
                 if (RX_DATA_EN) begin
-                    if (RX_DATA_R[7:0] == LF) begin
-                        RES_REG <= RES_REG - DATA_REG;  // @Variant: substraction
-                        RES_FLG <= 1'b1;
-                        STATE   <= S_TRES;
-                    end else begin
+                    if (RX_DATA_R[9] | RX_DATA_R[8] | (RX_DATA_R[7:0] != LF)) begin
                         ADDR     <= ERR_A0_MX;
                         END_ADDR <= ERR_A1_MX;
                         STATE    <= S_TRES;
+                    end else if (RX_DATA_R[7:0] == LF) begin
+                        RES_REG <= RES_REG - DATA_REG;  // @Variant: substraction
+                        RES_FLG <= 1'b1;
+                        STATE   <= S_TRES;
                     end
                 end
             end
@@ -183,6 +181,11 @@ always @(posedge CLK) begin
                 TX_DATA_T <= DATA;
                 TX_RDY_T  <= 1'b1;
                 ADDR      <= ADDR + 1'b1;
+
+                // Prevent mid-frame error signal of breaking next frame
+                DATA_CT   <= 5'd0;
+                DATA_REG  <= {IN_WIDTH{1'b0}};
+
                 STATE     <= S_TMEM;
             end
 
