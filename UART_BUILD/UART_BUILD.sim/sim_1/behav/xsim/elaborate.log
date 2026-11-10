@@ -1,0 +1,21 @@
+Vivado Simulator v2022.2
+Copyright 1986-1999, 2001-2022 Xilinx, Inc. All Rights Reserved.
+Running: C:/Programs/Xilinx_Windows_Unpacked_2022_2/Vivado/2022.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot MN_LR_TOP_behav xil_defaultlib.MN_LR_TOP xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.MN_DIVIDER(DIV_VALUE=100000)
+Compiling module xil_defaultlib.MN_BTN_FLTR
+Compiling module xil_defaultlib.MN_DIVIDER(DIV_VALUE=217)
+Compiling module xil_defaultlib.MN_UART_default
+Compiling module xil_defaultlib.MN_FSM_default
+Compiling module xil_defaultlib.MN_DC_ASCII_HEX
+Compiling module xil_defaultlib.MN_DC_HEX_ASCII
+Compiling module xil_defaultlib.MN_ROM
+Compiling module xil_defaultlib.MN_LR_TOP
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot MN_LR_TOP_behav

@@ -1,0 +1,18 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_BTN_FLTR.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MN_BTN_FLTR
+INFO: [VRFC 10-2263] Analyzing Verilog file "E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_ASCII_HEX.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MN_DC_ASCII_HEX
+INFO: [VRFC 10-2263] Analyzing Verilog file "E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_HEX_ASCII.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MN_DC_HEX_ASCII
+INFO: [VRFC 10-2263] Analyzing Verilog file "E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MN_DIVIDER
+INFO: [VRFC 10-2263] Analyzing Verilog file "E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_FSM.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MN_FSM
+INFO: [VRFC 10-2263] Analyzing Verilog file "E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MN_ROM
+INFO: [VRFC 10-2263] Analyzing Verilog file "E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_UART.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MN_UART
+INFO: [VRFC 10-2263] Analyzing Verilog file "E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_LR_TOP.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MN_LR_TOP
+INFO: [VRFC 10-2263] Analyzing Verilog file "E:/UART_BUILD/UART_BUILD/UART_BUILD.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

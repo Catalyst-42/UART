@@ -1,0 +1,138 @@
+// @Variant: "RESULt- "
+52 // Addr: 00h, Char: 'R'
+45 // Addr: 01h, Char: 'E'
+53 // Addr: 02h, Char: 'S'
+55 // Addr: 03h, Char: 'U'
+4C // Addr: 04h, Char: 'L'
+74 // Addr: 05h, Char: 't'
+2D // Addr: 06h, Char: '-'
+20 // Addr: 07h, Char: ' '
+
+// @Variant: "errOr: forMAt DaTa"
+65 // Addr: 08h, Char: 'e'
+72 // Addr: 09h, Char: 'r'
+72 // Addr: 0Ah, Char: 'r'
+4F // Addr: 0Bh, Char: 'O'
+72 // Addr: 0Ch, Char: 'r'
+3A // Addr: 0Dh, Char: ':'
+20 // Addr: 0Eh, Char: ' '
+66 // Addr: 0Fh, Char: 'f'
+6F // Addr: 10h, Char: 'o'
+72 // Addr: 11h, Char: 'r'
+4D // Addr: 12h, Char: 'M'
+41 // Addr: 13h, Char: 'A'
+74 // Addr: 14h, Char: 't'
+20 // Addr: 15h, Char: ' '
+44 // Addr: 16h, Char: 'D'
+61 // Addr: 17h, Char: 'a'
+54 // Addr: 18h, Char: 'T'
+61 // Addr: 19h, Char: 'a'
+
+// @Variant: "err:paRitY UaRt"
+65 // Addr: 1Ah, Char: 'e'
+72 // Addr: 1Bh, Char: 'r'
+72 // Addr: 1Ch, Char: 'r'
+3A // Addr: 1Dh, Char: ':'
+70 // Addr: 1Eh, Char: 'p'
+61 // Addr: 1Fh, Char: 'a'
+52 // Addr: 20h, Char: 'R'
+69 // Addr: 21h, Char: 'i'
+74 // Addr: 22h, Char: 't'
+59 // Addr: 23h, Char: 'Y'
+20 // Addr: 24h, Char: ' '
+55 // Addr: 25h, Char: 'U'
+61 // Addr: 26h, Char: 'a'
+52 // Addr: 27h, Char: 'R'
+74 // Addr: 28h, Char: 't'
+
+// @Variant: "errOR- fORMat datA uarT"
+65 // Addr: 29h, Char: 'e'
+72 // Addr: 2Ah, Char: 'r'
+72 // Addr: 2Bh, Char: 'r'
+4F // Addr: 2Ch, Char: 'O'
+52 // Addr: 2Dh, Char: 'R'
+2D // Addr: 2Eh, Char: '-'
+20 // Addr: 2Fh, Char: ' '
+66 // Addr: 30h, Char: 'f'
+4F // Addr: 31h, Char: 'O'
+52 // Addr: 32h, Char: 'R'
+4D // Addr: 33h, Char: 'M'
+61 // Addr: 34h, Char: 'a'
+74 // Addr: 35h, Char: 't'
+20 // Addr: 36h, Char: ' '
+64 // Addr: 37h, Char: 'd'
+61 // Addr: 38h, Char: 'a'
+74 // Addr: 39h, Char: 't'
+41 // Addr: 3Ah, Char: 'A'
+20 // Addr: 3Bh, Char: ' '
+75 // Addr: 3Ch, Char: 'u'
+61 // Addr: 3Dh, Char: 'a'
+72 // Addr: 3Eh, Char: 'r'
+54 // Addr: 3Fh, Char: 'T'
+
+// @Variant: "eRr: uart"
+65 // Addr: 40h, Char: 'e'
+52 // Addr: 41h, Char: 'R'
+72 // Addr: 42h, Char: 'r'
+3A // Addr: 43h, Char: ':'
+20 // Addr: 44h, Char: ' '
+75 // Addr: 45h, Char: 'u'
+61 // Addr: 46h, Char: 'a'
+72 // Addr: 47h, Char: 'r'
+74 // Addr: 48h, Char: 't'
+
+00 // Addr: 49h
+00 // Addr: 4Ah
+00 // Addr: 4Bh
+00 // Addr: 4Ch
+00 // Addr: 4Dh
+00 // Addr: 4Eh
+00 // Addr: 4Fh
+00 // Addr: 50h
+00 // Addr: 51h
+00 // Addr: 52h
+00 // Addr: 53h
+00 // Addr: 54h
+00 // Addr: 55h
+00 // Addr: 56h
+00 // Addr: 57h
+00 // Addr: 58h
+00 // Addr: 59h
+00 // Addr: 5Ah
+00 // Addr: 5Bh
+00 // Addr: 5Ch
+00 // Addr: 5Dh
+00 // Addr: 5Eh
+00 // Addr: 5Fh
+00 // Addr: 60h
+00 // Addr: 61h
+00 // Addr: 62h
+00 // Addr: 63h
+00 // Addr: 64h
+00 // Addr: 65h
+00 // Addr: 66h
+00 // Addr: 67h
+00 // Addr: 68h
+00 // Addr: 69h
+00 // Addr: 6Ah
+00 // Addr: 6Bh
+00 // Addr: 6Ch
+00 // Addr: 6Dh
+00 // Addr: 6Eh
+00 // Addr: 6Fh
+00 // Addr: 70h
+00 // Addr: 71h
+00 // Addr: 72h
+00 // Addr: 73h
+00 // Addr: 74h
+00 // Addr: 75h
+00 // Addr: 76h
+00 // Addr: 77h
+00 // Addr: 78h
+00 // Addr: 79h
+00 // Addr: 7Ah
+00 // Addr: 7Bh
+00 // Addr: 7Ch
+00 // Addr: 7Dh
+00 // Addr: 7Eh
+00 // Addr: 7Fh

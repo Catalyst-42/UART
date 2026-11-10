@@ -1,0 +1,16 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  \
+"../../../../UART_BUILD.srcs/sources_1/imports/src/MN_BTN_FLTR.v" \
+"../../../../UART_BUILD.srcs/sources_1/imports/src/MN_DC_ASCII_HEX.v" \
+"../../../../UART_BUILD.srcs/sources_1/imports/src/MN_DC_HEX_ASCII.v" \
+"../../../../UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v" \
+"../../../../UART_BUILD.srcs/sources_1/imports/src/MN_FSM.v" \
+"../../../../UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v" \
+"../../../../UART_BUILD.srcs/sources_1/imports/src/MN_UART.v" \
+"../../../../UART_BUILD.srcs/sources_1/imports/src/MN_LR_TOP.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

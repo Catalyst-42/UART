@@ -1,0 +1,13 @@
+0.7
+2020.2
+Oct 14 2022
+05:20:55
+E:/UART_BUILD/UART_BUILD/UART_BUILD.sim/sim_1/behav/xsim/glbl.v,1665704904,verilog,,,,glbl,,,,,,,,
+E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_BTN_FLTR.v,1794300848,verilog,,E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_ASCII_HEX.v,,MN_BTN_FLTR,,,,,,,,
+E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_ASCII_HEX.v,1794227108,verilog,,E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_HEX_ASCII.v,,MN_DC_ASCII_HEX,,,,,,,,
+E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_HEX_ASCII.v,1794226904,verilog,,E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v,,MN_DC_HEX_ASCII,,,,,,,,
+E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v,1794221428,verilog,,E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_FSM.v,,MN_DIVIDER,,,,,,,,
+E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_FSM.v,1794302238,verilog,,E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v,,MN_FSM,,,,,,,,
+E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_LR_TOP.v,1794294240,verilog,,,,MN_LR_TOP,,,,,,,,
+E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v,1794323534,verilog,,E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_UART.v,,MN_ROM,,,,,,,,
+E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_UART.v,1794298554,verilog,,E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_LR_TOP.v,,MN_UART,,,,,,,,

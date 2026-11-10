@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="synth_1" LaunchPart="xc7a12ticsg325-1L" LaunchTime="1794328194" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/MN_LR_TOP.dcp">
+  <File Type="PA-TCL" Name="MN_LR_TOP.tcl"/>
+  <File Type="RDS-PROPCONSTRS" Name="MN_LR_TOP_drc_synth.rpt"/>
+  <File Type="REPORTS-TCL" Name="MN_LR_TOP_reports.tcl"/>
+  <File Type="RDS-RDS" Name="MN_LR_TOP.vds"/>
+  <File Type="RDS-UTIL" Name="MN_LR_TOP_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="MN_LR_TOP_utilization_synth.pb"/>
+  <File Type="RDS-DCP" Name="MN_LR_TOP.dcp"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="MN_LR_TOP_timing_summary_synth.rpt"/>
+  <File Type="VDS-TIMING-PB" Name="MN_LR_TOP_timing_summary_synth.pb"/>
+  <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
+    <Filter Type="Srcs"/>
+    <File Path="$PSRCDIR/sources_1/imports/src/MN_BTN_FLTR.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../UART/src/MN_BTN_FLTR.v"/>
+        <Attr Name="ImportTime" Val="1794300848"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/src/MN_DC_ASCII_HEX.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../UART/src/MN_DC_ASCII_HEX.v"/>
+        <Attr Name="ImportTime" Val="1794227108"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/src/MN_DC_HEX_ASCII.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../UART/src/MN_DC_HEX_ASCII.v"/>
+        <Attr Name="ImportTime" Val="1794226904"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/src/MN_DIVIDER.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../UART/src/MN_DIVIDER.v"/>
+        <Attr Name="ImportTime" Val="1794221428"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/src/MN_FSM.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../UART/src/MN_FSM.v"/>
+        <Attr Name="ImportTime" Val="1794302238"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/src/MN_ROM.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../UART/src/MN_ROM.v"/>
+        <Attr Name="ImportTime" Val="1794221374"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/src/MN_UART.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../UART/src/MN_UART.v"/>
+        <Attr Name="ImportTime" Val="1794298554"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/src/MN_LR_TOP.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../UART/src/MN_LR_TOP.v"/>
+        <Attr Name="ImportTime" Val="1794294240"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="DesignMode" Val="RTL"/>
+      <Option Name="TopModule" Val="MN_LR_TOP"/>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">
+    <Filter Type="Constrs"/>
+    <File Path="$PSRCDIR/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../UART/sources/Nexys-A7-100T-Master.xdc"/>
+        <Attr Name="ImportTime" Val="1794302446"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="ConstrsType" Val="XDC"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1">
+    <Filter Type="Utils"/>
+    <File Path="$PSRCDIR/utils_1/imports/synth_1/MN_LR_TOP.dcp">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedInSteps" Val="synth_1"/>
+        <Attr Name="AutoDcp" Val="1"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2022">
+      <Desc>Vivado Synthesis Defaults</Desc>
+    </StratHandle>
+    <Step Id="synth_design"/>
+  </Strategy>
+</GenRun>
