@@ -7,23 +7,9 @@
 
 ## Clock signal
 set_property -dict { PACKAGE_PIN E3    IOSTANDARD LVCMOS33 } [get_ports { CLK }]; #IO_L12P_T1_MRCC_35 Sch=clk100mhz
+set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets CLK_IBUF]
+
 create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports { CLK }];
-
-set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets clk_ibuf_int]
-
-
-[Place 30-574] Poor placement for routing between an IO pin and BUFG. If this sub optimal condition is acceptable for this design, you may use the CLOCK_DEDICATED_ROUTE constraint in the .xdc file to demote this message to a WARNING. However, the use of this override is highly discouraged. These examples can be used directly in the .xdc file to override this clock rule.
-	< set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets CLK_IBUF] >
-
-	CLK_IBUF_inst (IBUF.O) is locked to IPAD_X1Y0
-	 and CLK_IBUF_BUFG_inst (BUFG.I) is provisionally placed by clockplacer on BUFGCTRL_X0Y26
-
-
-[Place 30-99] Placer failed with error: 'IO Clock Placer failed'
-Please review all ERROR, CRITICAL WARNING, and WARNING messages during placement to understand the cause for failure.
-
-[Common 17-69] Command failed: Placer could not place all instances
-
 
 
 ##Switches
