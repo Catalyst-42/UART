@@ -4,8 +4,8 @@ Simple Verilog UART implementation for summator with configurable parameters.
 
 ![UART - Result](<img/UART - Result.png>)
 
-## Usage
-First of all: if you import files to a new project and it doesn't create bitstream, try to run this in Tcl: 
+## Build
+Open or export `UART_BUILD` in Verilog. First of all: if you import files to a new project and it doesn't create bitstream, try to run this in Tcl: 
 
 ```Tcl
 set_property PART xc7a100tcsg324-1 [current_project]
@@ -23,7 +23,7 @@ Row control: None
 ```
 
 ## Test run
-To check validity of work, type first operand with leading zeros. Let's input 0 by typing it 29 times in a row, here's the input: 
+Once you plugged in PuTTy, you can test work of programmed Nexys. To check validity of work, type first operand with leading zeros. Let's input 0 by typing it 29 times in a row, here's the input: 
 
 ```R
 00000000000000000000000000000
