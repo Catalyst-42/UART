@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7a12ticsg325-1L" LaunchTime="1794328194" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/MN_LR_TOP.dcp">
+<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1795537938" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/MN_LR_TOP.dcp">
   <File Type="PA-TCL" Name="MN_LR_TOP.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="MN_LR_TOP_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="MN_LR_TOP_reports.tcl"/>
@@ -100,6 +100,7 @@
       </FileInfo>
     </File>
     <Config>
+      <Option Name="TargetConstrsFile" Val="$PSRCDIR/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc"/>
       <Option Name="ConstrsType" Val="XDC"/>
     </Config>
   </FileSet>
@@ -118,9 +119,7 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2022">
-      <Desc>Vivado Synthesis Defaults</Desc>
-    </StratHandle>
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2022"/>
     <Step Id="synth_design"/>
   </Strategy>
 </GenRun>

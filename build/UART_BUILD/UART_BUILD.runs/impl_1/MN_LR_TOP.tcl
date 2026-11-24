@@ -17,7 +17,7 @@ proc create_report { reportName command } {
   }
 }
 namespace eval ::optrace {
-  variable script "E:/UART_BUILD/UART_BUILD/UART_BUILD.runs/impl_1/MN_LR_TOP.tcl"
+  variable script "F:/UART/build/UART_BUILD/UART_BUILD.runs/impl_1/MN_LR_TOP.tcl"
   variable category "vivado_impl"
 }
 
@@ -115,8 +115,7 @@ proc step_failed { step } {
 OPTRACE "impl_1" END { }
 }
 
-set_msg_config -id {Synth 8-256} -limit 10000
-set_msg_config -id {Synth 8-638} -limit 10000
+set_msg_config -id {Common 17-41} -limit 10000000
 
 OPTRACE "impl_1" START { ROLLUP_1 }
 OPTRACE "Phase: Init Design" START { ROLLUP_AUTO }
@@ -124,27 +123,26 @@ start_step init_design
 set ACTIVE_STEP init_design
 set rc [catch {
   create_msg_db init_design.pb
-  set_param checkpoint.writeSynthRtdsInDcp 1
   set_param chipscope.maxJobs 3
 OPTRACE "create in-memory project" START { }
-  create_project -in_memory -part xc7a12ticsg325-1L
+  create_project -in_memory -part xc7a100tcsg324-1
   set_property design_mode GateLvl [current_fileset]
   set_param project.singleFileAddWarning.threshold 0
 OPTRACE "create in-memory project" END { }
 OPTRACE "set parameters" START { }
-  set_property webtalk.parent_dir E:/UART_BUILD/UART_BUILD/UART_BUILD.cache/wt [current_project]
-  set_property parent.project_path E:/UART_BUILD/UART_BUILD/UART_BUILD.xpr [current_project]
-  set_property ip_output_repo E:/UART_BUILD/UART_BUILD/UART_BUILD.cache/ip [current_project]
+  set_property webtalk.parent_dir F:/UART/build/UART_BUILD/UART_BUILD.cache/wt [current_project]
+  set_property parent.project_path F:/UART/build/UART_BUILD/UART_BUILD.xpr [current_project]
+  set_property ip_output_repo F:/UART/build/UART_BUILD/UART_BUILD.cache/ip [current_project]
   set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "set parameters" END { }
 OPTRACE "add files" START { }
-  add_files -quiet E:/UART_BUILD/UART_BUILD/UART_BUILD.runs/synth_1/MN_LR_TOP.dcp
+  add_files -quiet F:/UART/build/UART_BUILD/UART_BUILD.runs/synth_1/MN_LR_TOP.dcp
 OPTRACE "read constraints: implementation" START { }
-  read_xdc E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc
+  read_xdc F:/UART/build/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc
 OPTRACE "read constraints: implementation" END { }
 OPTRACE "add files" END { }
 OPTRACE "link_design" START { }
-  link_design -top MN_LR_TOP -part xc7a12ticsg325-1L 
+  link_design -top MN_LR_TOP -part xc7a100tcsg324-1 
 OPTRACE "link_design" END { }
 OPTRACE "gray box cells" START { }
 OPTRACE "gray box cells" END { }

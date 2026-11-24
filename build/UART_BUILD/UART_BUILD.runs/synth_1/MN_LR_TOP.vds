@@ -2,106 +2,103 @@
 # Vivado v2022.2 (64-bit)
 # SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
 # IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
-# Start of session at: Tue Nov 10 19:29:58 2026
-# Process ID: 3028
-# Current directory: E:/UART_BUILD/UART_BUILD/UART_BUILD.runs/synth_1
+# Start of session at: Tue Nov 24 19:32:22 2026
+# Process ID: 9564
+# Current directory: F:/UART/build/UART_BUILD/UART_BUILD.runs/synth_1
 # Command line: vivado.exe -log MN_LR_TOP.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source MN_LR_TOP.tcl
-# Log file: E:/UART_BUILD/UART_BUILD/UART_BUILD.runs/synth_1/MN_LR_TOP.vds
-# Journal file: E:/UART_BUILD/UART_BUILD/UART_BUILD.runs/synth_1\vivado.jou
+# Log file: F:/UART/build/UART_BUILD/UART_BUILD.runs/synth_1/MN_LR_TOP.vds
+# Journal file: F:/UART/build/UART_BUILD/UART_BUILD.runs/synth_1\vivado.jou
 # Running On: v78-g111b-w0011, OS: Windows, CPU Frequency: 2304 MHz, CPU Physical cores: 6, Host memory: 16944 MB
 #-----------------------------------------------------------
 source MN_LR_TOP.tcl -notrace
-create_project: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 377.676 ; gain = 64.328
-Command: read_checkpoint -auto_incremental -incremental E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/utils_1/imports/synth_1/MN_LR_TOP.dcp
-INFO: [Vivado 12-5825] Read reference checkpoint from E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/utils_1/imports/synth_1/MN_LR_TOP.dcp for incremental synthesis
+create_project: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 378.039 ; gain = 66.047
+Command: read_checkpoint -auto_incremental -incremental F:/UART/build/UART_BUILD/UART_BUILD.srcs/utils_1/imports/synth_1/MN_LR_TOP.dcp
+INFO: [Vivado 12-5825] Read reference checkpoint from F:/UART/build/UART_BUILD/UART_BUILD.srcs/utils_1/imports/synth_1/MN_LR_TOP.dcp for incremental synthesis
 INFO: [Vivado 12-7989] Please ensure there are no constraint changes
-Command: synth_design -top MN_LR_TOP -part xc7a12ticsg325-1L
+Command: synth_design -top MN_LR_TOP -part xc7a100tcsg324-1
 Starting synth_design
-Attempting to get a license for feature 'Synthesis' and/or device 'xc7a12ti'
-INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a12ti'
-INFO: [Device 21-403] Loading part xc7a12ticsg325-1L
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
 INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 9780
+INFO: [Synth 8-7075] Helper process launched with PID 4252
 INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Programs/Xilinx_Windows_Unpacked_2022_2/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1178.168 ; gain = 409.977
+Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1208.176 ; gain = 410.957
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-6157] synthesizing module 'MN_LR_TOP' [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_LR_TOP.v:3]
-INFO: [Synth 8-6157] synthesizing module 'MN_DIVIDER' [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v:3]
+INFO: [Synth 8-6157] synthesizing module 'MN_LR_TOP' [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_LR_TOP.v:3]
+INFO: [Synth 8-6157] synthesizing module 'MN_DIVIDER' [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v:3]
 	Parameter DIV_VALUE bound to: 100000 - type: integer 
-INFO: [Synth 8-6155] done synthesizing module 'MN_DIVIDER' (0#1) [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v:3]
-INFO: [Synth 8-6157] synthesizing module 'MN_BTN_FLTR' [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_BTN_FLTR.v:13]
-INFO: [Synth 8-6155] done synthesizing module 'MN_BTN_FLTR' (0#1) [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_BTN_FLTR.v:13]
-INFO: [Synth 8-6157] synthesizing module 'MN_UART' [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_UART.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'MN_DIVIDER' (0#1) [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v:3]
+INFO: [Synth 8-6157] synthesizing module 'MN_BTN_FLTR' [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_BTN_FLTR.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'MN_BTN_FLTR' (0#1) [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_BTN_FLTR.v:13]
+INFO: [Synth 8-6157] synthesizing module 'MN_UART' [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_UART.v:3]
 	Parameter FREQ bound to: 100000000 - type: integer 
 	Parameter BAUDRATE bound to: 28800 - type: integer 
 	Parameter RATIO bound to: 16 - type: integer 
-INFO: [Synth 8-6157] synthesizing module 'MN_DIVIDER__parameterized0' [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v:3]
+INFO: [Synth 8-6157] synthesizing module 'MN_DIVIDER__parameterized0' [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v:3]
 	Parameter DIV_VALUE bound to: 217 - type: integer 
-INFO: [Synth 8-6155] done synthesizing module 'MN_DIVIDER__parameterized0' (0#1) [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v:3]
-INFO: [Synth 8-6155] done synthesizing module 'MN_UART' (0#1) [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_UART.v:3]
-INFO: [Synth 8-6157] synthesizing module 'MN_FSM' [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_FSM.v:3]
-INFO: [Synth 8-6155] done synthesizing module 'MN_FSM' (0#1) [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_FSM.v:3]
-INFO: [Synth 8-6157] synthesizing module 'MN_DC_ASCII_HEX' [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_ASCII_HEX.v:3]
-INFO: [Synth 8-6155] done synthesizing module 'MN_DC_ASCII_HEX' (0#1) [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_ASCII_HEX.v:3]
-INFO: [Synth 8-6157] synthesizing module 'MN_DC_HEX_ASCII' [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_HEX_ASCII.v:3]
-INFO: [Synth 8-6155] done synthesizing module 'MN_DC_HEX_ASCII' (0#1) [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_HEX_ASCII.v:3]
-INFO: [Synth 8-6157] synthesizing module 'MN_ROM' [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v:3]
-INFO: [Synth 8-3876] $readmem data file 'ROM.mem' is read successfully [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v:11]
-INFO: [Synth 8-6155] done synthesizing module 'MN_ROM' (0#1) [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v:3]
-INFO: [Synth 8-6155] done synthesizing module 'MN_LR_TOP' (0#1) [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_LR_TOP.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'MN_DIVIDER__parameterized0' (0#1) [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'MN_UART' (0#1) [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_UART.v:3]
+INFO: [Synth 8-6157] synthesizing module 'MN_FSM' [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_FSM.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'MN_FSM' (0#1) [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_FSM.v:3]
+INFO: [Synth 8-6157] synthesizing module 'MN_DC_ASCII_HEX' [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_ASCII_HEX.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'MN_DC_ASCII_HEX' (0#1) [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_ASCII_HEX.v:3]
+INFO: [Synth 8-6157] synthesizing module 'MN_DC_HEX_ASCII' [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_HEX_ASCII.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'MN_DC_HEX_ASCII' (0#1) [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_HEX_ASCII.v:3]
+INFO: [Synth 8-6157] synthesizing module 'MN_ROM' [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v:3]
+INFO: [Synth 8-3876] $readmem data file 'ROM.mem' is read successfully [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'MN_ROM' (0#1) [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'MN_LR_TOP' (0#1) [F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_LR_TOP.v:3]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:09 . Memory (MB): peak = 1272.379 ; gain = 504.188
+Finished RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1303.328 ; gain = 506.109
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1272.379 ; gain = 504.188
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1303.328 ; gain = 506.109
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1272.379 ; gain = 504.188
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1303.328 ; gain = 506.109
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 1272.379 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 1303.328 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
-Parsing XDC File [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc]
-WARNING: [Vivado 12-507] No nets matched 'clk_ibuf_int'. [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc:12]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc:12]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-Finished Parsing XDC File [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc]
-INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/MN_LR_TOP_propImpl.xdc].
+Parsing XDC File [F:/UART/build/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc]
+Finished Parsing XDC File [F:/UART/build/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [F:/UART/build/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/MN_LR_TOP_propImpl.xdc].
 Resolution: To avoid this warning, move constraints listed in [.Xil/MN_LR_TOP_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1335.164 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1403.230 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 1335.164 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.030 . Memory (MB): peak = 1403.230 ; gain = 0.000
 INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Programs/Xilinx_Windows_Unpacked_2022_2/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:15 ; elapsed = 00:00:19 . Memory (MB): peak = 1335.164 ; gain = 566.973
+Finished Constraint Validation : Time (s): cpu = 00:00:16 ; elapsed = 00:00:19 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
-Loading part: xc7a12ticsg325-1L
+Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:15 ; elapsed = 00:00:19 . Memory (MB): peak = 1335.164 ; gain = 566.973
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:16 ; elapsed = 00:00:19 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:15 ; elapsed = 00:00:19 . Memory (MB): peak = 1335.164 ; gain = 566.973
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:19 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'RX_STATE_reg' in module 'MN_UART'
 INFO: [Synth 8-802] inferred FSM for state register 'TX_ST_reg' in module 'MN_UART'
@@ -143,7 +140,7 @@ INFO: [Synth 8-3354] encoded FSM with state register 'RX_STATE_reg' using encodi
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'STATE_reg' using encoding 'one-hot' in module 'MN_FSM'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:16 ; elapsed = 00:00:21 . Memory (MB): peak = 1335.164 ; gain = 566.973
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:17 ; elapsed = 00:00:23 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -199,8 +196,8 @@ Finished RTL Component Statistics
 Start Part Resource Summary
 ---------------------------------------------------------------------------------
 Part Resources:
-DSPs: 40 (col length:40)
-BRAMs: 40 (col length: RAMB18 40 RAMB36 20)
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
 ---------------------------------------------------------------------------------
 Finished Part Resource Summary
 ---------------------------------------------------------------------------------
@@ -209,25 +206,25 @@ Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:23 ; elapsed = 00:00:32 . Memory (MB): peak = 1335.164 ; gain = 566.973
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:24 ; elapsed = 00:00:32 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:29 ; elapsed = 00:00:37 . Memory (MB): peak = 1335.164 ; gain = 566.973
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:30 ; elapsed = 00:00:38 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:33 ; elapsed = 00:00:42 . Memory (MB): peak = 1338.492 ; gain = 570.301
+Finished Timing Optimization : Time (s): cpu = 00:00:34 ; elapsed = 00:00:42 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:33 ; elapsed = 00:00:42 . Memory (MB): peak = 1338.492 ; gain = 570.301
+Finished Technology Mapping : Time (s): cpu = 00:00:34 ; elapsed = 00:00:43 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -245,37 +242,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:39 ; elapsed = 00:00:47 . Memory (MB): peak = 1338.492 ; gain = 570.301
+Finished IO Insertion : Time (s): cpu = 00:00:39 ; elapsed = 00:00:48 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:39 ; elapsed = 00:00:47 . Memory (MB): peak = 1338.492 ; gain = 570.301
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:39 ; elapsed = 00:00:48 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:39 ; elapsed = 00:00:47 . Memory (MB): peak = 1338.492 ; gain = 570.301
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:39 ; elapsed = 00:00:48 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:39 ; elapsed = 00:00:47 . Memory (MB): peak = 1338.492 ; gain = 570.301
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:39 ; elapsed = 00:00:48 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:39 ; elapsed = 00:00:47 . Memory (MB): peak = 1338.492 ; gain = 570.301
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:39 ; elapsed = 00:00:48 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:39 ; elapsed = 00:00:47 . Memory (MB): peak = 1338.492 ; gain = 570.301
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:39 ; elapsed = 00:00:48 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -309,27 +306,26 @@ Report Cell Usage:
 |16    |OBUF   |     1|
 +------+-------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:39 ; elapsed = 00:00:47 . Memory (MB): peak = 1338.492 ; gain = 570.301
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:39 ; elapsed = 00:00:48 . Memory (MB): peak = 1403.230 ; gain = 606.012
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:30 ; elapsed = 00:00:46 . Memory (MB): peak = 1338.492 ; gain = 507.516
-Synthesis Optimization Complete : Time (s): cpu = 00:00:39 ; elapsed = 00:00:47 . Memory (MB): peak = 1338.492 ; gain = 570.301
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:29 ; elapsed = 00:00:46 . Memory (MB): peak = 1403.230 ; gain = 506.109
+Synthesis Optimization Complete : Time (s): cpu = 00:00:39 ; elapsed = 00:00:48 . Memory (MB): peak = 1403.230 ; gain = 606.012
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 1341.039 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 1403.230 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 61 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1344.699 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1403.230 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
 Synth Design complete, checksum: 7547f0bb
 INFO: [Common 17-83] Releasing license: Synthesis
-48 Infos, 2 Warnings, 1 Critical Warnings and 0 Errors encountered.
+48 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:44 ; elapsed = 00:00:58 . Memory (MB): peak = 1344.699 ; gain = 942.176
-INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
-INFO: [Common 17-1381] The checkpoint 'E:/UART_BUILD/UART_BUILD/UART_BUILD.runs/synth_1/MN_LR_TOP.dcp' has been generated.
+synth_design: Time (s): cpu = 00:00:45 ; elapsed = 00:01:02 . Memory (MB): peak = 1403.230 ; gain = 1000.336
+INFO: [Common 17-1381] The checkpoint 'F:/UART/build/UART_BUILD/UART_BUILD.runs/synth_1/MN_LR_TOP.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file MN_LR_TOP_utilization_synth.rpt -pb MN_LR_TOP_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Tue Nov 10 19:31:10 2026...
+INFO: [Common 17-206] Exiting Vivado at Tue Nov 24 19:33:37 2026...

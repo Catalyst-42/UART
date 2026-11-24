@@ -24,7 +24,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='E:/UART_BUILD/UART_BUILD/UART_BUILD.runs/impl_1'
+HD_PWD='F:/UART/build/UART_BUILD/UART_BUILD.runs/impl_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

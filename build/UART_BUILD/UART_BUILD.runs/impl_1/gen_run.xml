@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7a12ticsg325-1L" LaunchTime="1794328194">
+<GenRun Id="impl_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1795537938">
   <File Type="ROUTE-PWR" Name="MN_LR_TOP_power_routed.rpt"/>
   <File Type="PA-TCL" Name="MN_LR_TOP.tcl"/>
   <File Type="BITSTR-MMI" Name="MN_LR_TOP.mmi"/>
@@ -170,6 +170,7 @@
       </FileInfo>
     </File>
     <Config>
+      <Option Name="TargetConstrsFile" Val="$PSRCDIR/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc"/>
       <Option Name="ConstrsType" Val="XDC"/>
     </Config>
   </FileSet>
@@ -188,9 +189,7 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2022">
-      <Desc>Default settings for Implementation.</Desc>
-    </StratHandle>
+    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2022"/>
     <Step Id="init_design"/>
     <Step Id="opt_design"/>
     <Step Id="power_opt_design"/>

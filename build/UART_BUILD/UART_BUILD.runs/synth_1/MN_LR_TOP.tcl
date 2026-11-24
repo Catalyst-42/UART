@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "E:/UART_BUILD/UART_BUILD/UART_BUILD.runs/synth_1/MN_LR_TOP.tcl"
+  variable script "F:/UART/build/UART_BUILD/UART_BUILD.runs/synth_1/MN_LR_TOP.tcl"
   variable category "vivado_synth"
 }
 
@@ -70,33 +70,31 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param checkpoint.writeSynthRtdsInDcp 1
 set_param chipscope.maxJobs 3
-set_msg_config -id {Synth 8-256} -limit 10000
-set_msg_config -id {Synth 8-638} -limit 10000
+set_msg_config -id {Common 17-41} -limit 10000000
 OPTRACE "Creating in-memory project" START { }
-create_project -in_memory -part xc7a12ticsg325-1L
+create_project -in_memory -part xc7a100tcsg324-1
 
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
-set_property webtalk.parent_dir E:/UART_BUILD/UART_BUILD/UART_BUILD.cache/wt [current_project]
-set_property parent.project_path E:/UART_BUILD/UART_BUILD/UART_BUILD.xpr [current_project]
+set_property webtalk.parent_dir F:/UART/build/UART_BUILD/UART_BUILD.cache/wt [current_project]
+set_property parent.project_path F:/UART/build/UART_BUILD/UART_BUILD.xpr [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
-set_property ip_output_repo e:/UART_BUILD/UART_BUILD/UART_BUILD.cache/ip [current_project]
+set_property ip_output_repo f:/UART/build/UART_BUILD/UART_BUILD.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_verilog -library xil_defaultlib {
-  E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_BTN_FLTR.v
-  E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_ASCII_HEX.v
-  E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_HEX_ASCII.v
-  E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v
-  E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_FSM.v
-  E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v
-  E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_UART.v
-  E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_LR_TOP.v
+  F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_BTN_FLTR.v
+  F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_ASCII_HEX.v
+  F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DC_HEX_ASCII.v
+  F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_DIVIDER.v
+  F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_FSM.v
+  F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_ROM.v
+  F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_UART.v
+  F:/UART/build/UART_BUILD/UART_BUILD.srcs/sources_1/imports/src/MN_LR_TOP.v
 }
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -107,16 +105,16 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc
-set_property used_in_implementation false [get_files E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc]
+read_xdc F:/UART/build/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc
+set_property used_in_implementation false [get_files F:/UART/build/UART_BUILD/UART_BUILD.srcs/constrs_1/imports/sources/Nexys-A7-100T-Master.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
 
-read_checkpoint -auto_incremental -incremental E:/UART_BUILD/UART_BUILD/UART_BUILD.srcs/utils_1/imports/synth_1/MN_LR_TOP.dcp
+read_checkpoint -auto_incremental -incremental F:/UART/build/UART_BUILD/UART_BUILD.srcs/utils_1/imports/synth_1/MN_LR_TOP.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
-synth_design -top MN_LR_TOP -part xc7a12ticsg325-1L
+synth_design -top MN_LR_TOP -part xc7a100tcsg324-1
 OPTRACE "synth_design" END { }
 if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
  send_msg_id runtcl-6 info "Synthesis results are not added to the cache due to CRITICAL_WARNING"
