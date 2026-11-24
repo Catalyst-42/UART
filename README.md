@@ -7,7 +7,7 @@ Simple Verilog UART implementation for summator with configurable parameters.
 ## Usage
 First of all: if you import files to a new project and it doesn't create bitstream, try to run this in Tcl: 
 
-```
+```Tcl
 set_property PART xc7a100tcsg324-1 [current_project]
 ```
 
@@ -25,7 +25,7 @@ Row control: None
 ## Test run
 To check validity of work, type first operand with leading zeros. Let's input 0 by typing it 29 times in a row, here's the input: 
 
-```txt
+```R
 00000000000000000000000000000
 <ENTER>
 <CTRL> J
@@ -33,13 +33,13 @@ To check validity of work, type first operand with leading zeros. Let's input 0 
 
 We do need to press CTRL J after ENTER to ensure that we send caret return character after input string. Now you should get this output: 
 
-```txt
+```R
 RESULT- 0000000000000000000000000000000 
 ```
 
 Then type second operand with leading 28 zeros and value at the end. 
 
-```txt
+```R
 00000000000000000000000000005
 <ENTER>
 <CTRL> J
@@ -47,20 +47,20 @@ Then type second operand with leading 28 zeros and value at the end.
 
 And you will get your operation result by variant: sum or difference: 
 
-```txt
+```R
 RESULt- 0000000000000000000000000000000
 RESULt- FFFFFFFFFFFFFFFFFFFFFFFFFFFFFEB
 ```
 
 Then hold random key on keyboard and press `left button` on UART itself. You will got data format error then: 
 
-```txt
+```R
 errOR- fORMat datA uarT
 ```
 
 Then hold random key on keyboard and press `right button` on UART itself. You will got data format error then: 
 
-```txt
+```R
 err:paRitY UaRt
 ```
 
