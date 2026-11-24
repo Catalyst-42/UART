@@ -5,7 +5,7 @@ module MN_UART #(
     parameter BAUDRATE = 28800,         // @Variant: Data transfer rate
     parameter RATIO    = 16             // @Variant: RATIO
 )(
-    // system signals
+    // System signals
     input             CLK,
     input             RST,
 
