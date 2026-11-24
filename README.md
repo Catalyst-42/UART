@@ -1,24 +1,8 @@
 # UART Project
 
-Simple Verilog UART implementation with configurable parameters.
+Simple Verilog UART implementation for summator with configurable parameters.
 
-## Features
-- Full-duplex UART communication
-- Configurable baud rate and frequency
-- RX/TX state machines
-- Parity bit support
-- Stop bit handling
-
-## Files
-- `MN_UART.v` - Main UART module
-- `MN_DIVIDER.v` - Clock divider
-- `MN_FSM.v` - Finite state machine helpers
-- `MN_LR_TOP.v` - Left/right shift register
-- `MN_ROM.v` - ROM memory
-- `MN_BTN_FLTR.v` - Button filter
-- `MN_DC_ASCII_HEX.v` - ASCII to hex converter
-- `MN_DC_HEX_ASCII.v` - Hex to ASCII converter
-- `ROM.mem` - ROM memory file
+![UART - Result](<img/UART - Result.png>)
 
 ## Usage
 First of all: if you import files to a new project and it doesn't create bitstream, try to run this in Tcl: 
